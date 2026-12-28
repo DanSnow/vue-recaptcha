@@ -3,7 +3,7 @@ import type { App } from "vue";
 import { defineNuxtPlugin, useRuntimeConfig } from "#imports";
 import { normalizeOptions } from "./composables/context";
 import { createPlugin } from "./plugin";
-import { unheadScriptLoader } from "./script-manager/unhead";
+import { nuxtScriptLoader } from "./script-manager/nuxt";
 
 import { getEnterpriseRecaptcha } from "./utils";
 
@@ -14,7 +14,7 @@ export default defineNuxtPlugin(({ vueApp }: { vueApp: App }) => {
   vueApp.use(
     createPlugin([
       {
-        scriptLoader: unheadScriptLoader,
+        scriptLoader: nuxtScriptLoader,
         getRecaptcha: getEnterpriseRecaptcha,
         _scriptLoaded: true,
       },
@@ -22,5 +22,5 @@ export default defineNuxtPlugin(({ vueApp }: { vueApp: App }) => {
     recaptcha,
   );
 
-  unheadScriptLoader(normalizeOptions(recaptcha).loaderOptions)();
+  nuxtScriptLoader(normalizeOptions(recaptcha).loaderOptions)();
 });
