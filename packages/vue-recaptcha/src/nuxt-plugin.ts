@@ -4,7 +4,7 @@ import { defineNuxtPlugin, useRuntimeConfig } from "#imports";
 import { normalizeOptions } from "./composables/context";
 import { createPlugin } from "./plugin";
 
-import { unheadScriptLoader } from "./script-manager/unhead";
+import { nuxtScriptLoader } from "./script-manager/nuxt";
 
 export default defineNuxtPlugin(({ vueApp }: { vueApp: App }) => {
   const {
@@ -13,12 +13,12 @@ export default defineNuxtPlugin(({ vueApp }: { vueApp: App }) => {
   vueApp.use(
     createPlugin([
       {
-        scriptLoader: unheadScriptLoader,
+        scriptLoader: nuxtScriptLoader,
         _scriptLoaded: true,
       },
     ]),
     recaptcha,
   );
 
-  unheadScriptLoader(normalizeOptions(recaptcha).loaderOptions)();
+  nuxtScriptLoader(normalizeOptions(recaptcha).loaderOptions)();
 });

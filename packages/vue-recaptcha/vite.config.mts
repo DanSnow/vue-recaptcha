@@ -7,6 +7,9 @@ import type {} from "vitest/config";
 export default defineConfig({
   plugins: [Vue()],
   test: {
+    alias: {
+      "#imports": new URL("./src/__tests__/stubs/nuxt-imports.ts", import.meta.url).pathname,
+    },
     exclude: ["playwright/**", "docs/**", "**/node_modules/**", "dist/**"],
     environment: "happy-dom",
     typecheck: {
