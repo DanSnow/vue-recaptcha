@@ -61,11 +61,22 @@ tasks:
     inputs:
       - .output/public/_nuxt
     toolchains: system
+  check-index-html:
+    command:
+      - test
+      - -f
+      - .output/public/index.html
+    deps:
+      - ~:generate
+    inputs:
+      - .output/public/index.html
+    toolchains: system
   generate-with-nojekyll:
     command:
       - touch
       - .output/public/.nojekyll
     deps:
+      - ~:check-index-html
       - ~:check-200-html
       - ~:check-nuxt-dir
     outputs:
