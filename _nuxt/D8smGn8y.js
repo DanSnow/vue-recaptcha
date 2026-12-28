@@ -1,0 +1,1 @@
+import{_ as t,e as n,Z as o,j as s}from"./d3k7CrDI.js";const _={},r={class:"px-2 py-1 rounded bg-teal-600 text-white"};function c(e,a){return n(),o("button",r,[s(e.$slots,"default")])}const d=Object.assign(t(_,[["render",c]]),{__name:"PrimaryButton"});export{d as _};
