@@ -24,39 +24,51 @@ vue-recaptcha
 Make Google's reCAPTCHA easy to use in Vue.js/Nuxt.js
 ::
 
-::tabs
-  :::tabs-item{label="Preview"}
+::u-page-section
+:::div{class="w-full max-w-md mx-auto"}
+::::tabs
+:::::tabs-item{label="Preview"}
+::::::div{class="flex justify-center"}
+:recaptcha-checkbox
+::::::
+:::::
 
-  :recaptcha-checkbox
+:::::tabs-item{label="Code"}
+```vue
+<script setup>
+// Nuxt: skip the import and
+// use <RecaptchaCheckbox />
+import { Checkbox } from "vue-recaptcha";
+</script>
 
-  :::
-
-  :::tabs-item{label="Code"}
-  ```vue
-  <template>
-    <Checkbox />
-  </template>
-  ```
-  :::
-::
+<template>
+  <Checkbox />
+</template>
+```
+:::::
+::::
+:::
 
 :::card-group
-  ::card
-  ---
-  title: reCAPTCHA v2
-  ---
-  The "I'm not a robot" checkbox
-  ::
-  ::card
-  ---
-  title: reCAPTCHA v3
-  ---
-  Determinate if user is human without interrupt the user flow
-  ::
-  ::card
-  ---
-  title: Nuxt integration
-  ---
-  Use reCAPTCHA in Nuxt.js
-  ::
+::::card
+---
+title: reCAPTCHA v2
+---
+The "I'm not a robot" checkbox
+::::
+
+::::card
+---
+title: reCAPTCHA v3
+---
+Determinate if user is human without interrupt the user flow
+::::
+
+::::card
+---
+title: Nuxt integration
+---
+Use reCAPTCHA in Nuxt.js
+::::
 :::
+::
