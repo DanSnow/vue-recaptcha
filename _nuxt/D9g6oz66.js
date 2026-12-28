@@ -1,0 +1,1 @@
+import{t}from"./BUyznhrY.js";function e(e,n){e.recovering();let r=e.start,i=r;for(;e.kind!==t.EOF&&n[e.kind]!==1;)i=e.end,e.next();return{start:r,end:i}}export{e as t};

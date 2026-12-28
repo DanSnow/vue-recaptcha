@@ -1,0 +1,1164 @@
+# Get started
+
+<warning>
+
+From vue-recaptcha v2? v3 is a complete rewrite, please check out [migration guide](./guide/migration)
+
+</warning>
+
+Let's get started with vue-recaptcha.
+
+# What is vue-recaptcha
+
+vue-recaptcha is just a wrapper to provide an easier interface for [Google's reCAPTCHA](https://developers.google.com/recaptcha/)
+
+vue-recaptcha is for:
+
+- component that is easy to use
+- composable to integrate into your own app
+
+vue-recaptcha is not for:
+
+- customize reCAPTCHA UI
+- provide features that is not implemented by Google reCATPCHA, like change language on the fly
+
+## Installation
+
+<code-group>
+
+```bash [yarn]
+yarn add vue-recaptcha@next
+```
+
+```bash [npm]
+npm install vue-recaptcha@next
+```
+
+```bash [pnpm]
+pnpm add vue-recaptcha@next
+```
+
+</code-group>
+
+## Setup vue-recaptcha plugin
+
+<warning>
+
+By default, vue-recaptcha use `@unhead/vue` to inject the reCAPTCHA script, if you are not using `@unhead/vue` or `@vueuse/head`, please check out [Usage without unhead](#usage-without-unhead)
+
+</warning>
+
+```ts
+import { VueRecaptchaPlugin } from "vue-recaptcha";
+
+const app = createApp(App);
+app.use(VueRecaptchaPlugin, {
+  v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+  v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+});
+```
+
+Please replace `YOUR_V2_SITEKEY_HERE` and `YOUR_V3_SITEKEY_HERE` with your keys. If you don't have one, please go to [here](https://www.google.com/recaptcha/admin) and apply one
+
+Not both of the sitekey is required, if you only need reCAPTCHA v2, just provide the `v2SiteKey`
+
+In this document, if you see <badge>
+
+v2
+
+</badge>
+
+ which means you'll need to pass `v2SiteKey` and <badge>
+
+v3
+
+</badge>
+
+ means you'll need `v3SiteKey`
+
+<warning>
+
+If you did't provide the corresponding site key, you'll get a runtime error
+
+</warning>
+
+## Provide reCAPTCHA script
+
+To load the reCAPTCHA script, you will need to call `useRecaptchaProvider` in your `app.vue`
+
+```vue
+<script setup lang="ts">
+import { useRecaptchaProvider } from "vue-recaptcha";
+
+useRecaptchaProvider();
+</script>
+
+<template>
+  <div id="app">
+    <router-view />
+  </div>
+</template>
+```
+
+That's all, now you can start using vue-recaptcha. Please see [components](./components) for quick introduce for all of the components
+
+[Go to component overview](./components)
+
+## Usage without unhead
+
+If you are not using `@unhead/vue` or `@vueuse/head`, you can simply import the plugin from `vue-recaptcha/head`
+
+```ts
+import { VueRecaptchaPlugin } from "vue-recaptcha/head";
+
+const app = createApp(App);
+app.use(VueRecaptchaPlugin, {
+  v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+  v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+});
+```
+
+With this version, it will inject the reCAPTCHA script by simply creating a `script` tag in document `head`
+
+
+# Nuxt
+
+<warning>
+
+When using vue-recaptcha in Nuxt, please try to utilize Nuxt's auto import feature as much as possible to avoid potential bugs.
+
+</warning>
+
+vue-recaptcha supports Nuxt.js out of the box.
+
+```ts
+defineNuxtConfig({
+  modules: ["vue-recaptcha/nuxt"],
+});
+```
+
+<caution>
+
+Please noticed that to prevent from conflict with your components, vue-recaptcha's Nuxt integration has renaming the following components
+
+</caution>
+
+| **Original name** | **Renamed to** |
+| --- | --- |
+| `Checkbox` | `RecaptchaCheckbox` |
+| `ChallengeV2` | `RecaptchaChallengeV2` |
+| `ChallengeV3` | `RecaptchaChallengeV3` |
+
+## Options
+
+You can pass options to the module by adding a `recaptcha` key to your `nuxt.config.js` file in `runtimeConfig.public`.
+
+```ts
+defineNuxtConfig({
+  modules: ["vue-recaptcha/nuxt"],
+  runtimeConfig: {
+    public: {
+      recaptcha: {
+        v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+        v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+      },
+    },
+  },
+});
+```
+
+## Enterprise
+
+If you are using reCAPTCHA Enterprise, you can use the `recaptcha` key in `nuxt.config` to enable the enterprise version support.
+
+<warning>
+
+Enterprise version support is experimental and may be changed in the future.
+
+</warning>
+
+```ts
+defineNuxtConfig({
+  modules: ["vue-recaptcha/nuxt"],
+  runtimeConfig: {
+    public: {
+      recaptcha: {
+        v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+        v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+      },
+    },
+  },
+  recaptcha: {
+    enterprise: true,
+  },
+});
+```
+
+## Manually Install Plugin
+
+If you want to take full control of the plugin, you can manually install the plugin by adding the following code to your `nuxt.config.js` file.
+
+```ts
+defineNuxtConfig({
+  modules: ["vue-recaptcha/nuxt"],
+  runtimeConfig: {
+    public: {
+      recaptcha: {
+        v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+        v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+      },
+    },
+  },
+  recaptcha: {
+    plugin: false,
+  },
+});
+```
+
+Then you will need to manually set up the plugin by creating a file named `recaptcha.ts` in your `plugins` directory.
+
+```ts
+import VueRecaptchaPlugin from "vue-recaptcha";
+
+export default defineNuxtPlugin(({ vueApp }) => {
+  const {
+    public: { recaptcha },
+  } = useRuntimeConfig();
+  vueApp.use(VueRecaptchaPlugin, recaptcha);
+});
+```
+
+
+# Migration from v2
+
+## 1. set up the plugin
+
+V3 need you to set up a Vue plugin before start using.
+
+```ts
+import { VueRecaptchaPlugin } from "vue-recaptcha";
+
+const app = createApp(App);
+app.use(VueRecaptchaPlugin, {
+  v2SiteKey: "YOUR_SITE_KEY_HERE",
+});
+```
+
+## 2. Provide reCAPTCHA script
+
+To load the reCAPTCHA script, you will need to call `useRecaptchaProvider` in your `app.vue`
+
+```vue
+<script setup lang="ts">
+import { useRecaptchaProvider } from "vue-recaptcha";
+
+useRecaptchaProvider();
+</script>
+```
+
+## 3. Use the components
+
+Now you can start using the components
+
+If you are using the "I'm not a robot" checkbox, please use the `<Checkbox />`
+
+```vue
+<template>
+  <Checkbox v-model="response" />
+</template>
+```
+
+You can read more at [here](../components/checkbox)
+
+If you are using the invisible reCAPTCHA, please use the `<ChallengeV2 />`
+
+```vue
+<template>
+  <ChallengeV2 v-model="response">
+    <button>submit</button>
+  </ChallengeV2>
+</template>
+```
+
+You can read more at [here](../components/challenge-v2)
+
+
+# Enterprise reCAPTCHA Support
+
+<warning>
+
+Enterprise version support is experimental and may be changed in the future.
+
+</warning>
+
+Simply change your plugin import to the following:
+
+```ts
+import VueRecaptchaPlugin from "vue-recaptcha/enterprise";
+
+const app = createApp(App);
+app.use(VueRecaptchaPlugin);
+```
+
+## Usage without unhead
+
+If you are not using `unhead` and want to use the enterprise version, you can use the following code:
+
+```ts
+import VueRecaptchaPlugin from "vue-recaptcha/enterprise-head";
+
+const app = createApp(App);
+app.use(VueRecaptchaPlugin);
+```
+
+## Nuxt
+
+If you are using Nuxt, you can set the `recaptcha.enterprise` option to `true`:
+
+```ts
+defineNuxtConfig({
+  modules: ["vue-recaptcha/nuxt"],
+  runtimeConfig: {
+    public: {
+      recaptcha: {
+        v2SiteKey: "YOUR_V2_SITEKEY_HERE",
+        v3SiteKey: "YOUR_V3_SITEKEY_HERE",
+      },
+    },
+  },
+  recaptcha: {
+    enterprise: true,
+  },
+});
+```
+
+
+# FAQ
+
+## What is "ReCAPTCHA couldn't find user-provided function: `__vueRecaptchaLoaded`"?
+
+It's because google's recaptcha have been loaded before your app. You can simply ignore it because vue-recaptcha can still detect and render recaptcha. If you care about this, try to move the script tag of recatpcha after to your app.
+
+## How to test vue-recaptcha?
+
+You can mock `window.grecaptcha` to bypass google's recaptcha.
+
+## How about an e2e testing (or integration testing)?
+
+Please reference to [recaptcha's FAQ](https://developers.google.com/recaptcha/docs/faq#id-like-to-run-automated-tests-with-recaptcha.-what-should-i-do).
+
+
+# Overview
+
+## [Checkbox](./components/checkbox) <badge>v2</badge>
+
+The most basic form of the reCAPTCHA
+
+<tabs>
+<tabs-item label="Preview">
+<recaptcha-checkbox>
+
+
+
+</recaptcha-checkbox>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<template>
+  <Checkbox />
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+[Go to document](./components/checkbox)
+
+## [ChallengeV2](./components/challenge-v2) <badge>v2</badge>
+
+Invisible reCAPTCHA.
+
+[Go to document](./components/challenge-v2)
+
+## [ChallengeV3](./components/challenge-v3) <badge>v3</badge>
+
+reCAPTCHA v3
+
+[Go to document](./components/challenge-v3)
+
+
+# Checkbox
+
+<badge>
+
+v2
+
+</badge>
+
+Insert reCAPTCHA v2 checkbox
+
+<tabs>
+<tabs-item label="Preview">
+<checkbox-demo>
+
+
+
+</checkbox-demo>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script setup lang="ts">
+const theme = ref<"light" | "dark">("light");
+const response = ref();
+</script>
+
+<template>
+  <div>
+    <ThemeButton v-model="theme" @click="response = ''" />
+    <div>{{ response ? "Verified" : "Please click the checkbox" }}</div>
+    <Checkbox :key="theme" v-model="response" :theme="theme" />
+  </div>
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+## Props
+
+| **key** | **type** | **default** | **description** |
+| --- | --- | --- | --- |
+| `as` | string | `'div'` | What element to render |
+| `theme` | `'light' \| 'dark'` | `'light'` | Theme for reCAPTCHA checkbox |
+| `size` | `'normal' \| 'compact'` | `'normal'` | Size for the reCAPTCHA checkbox |
+
+## `v-model`
+
+| **key** | **type** | **description** |
+| --- | --- | --- |
+| `modelValue` | string | The reCAPTCHA response |
+| `widgetId` | string | Widget id for reCAPTCHA checkbox |
+
+### About `modelValue`
+
+You can set `modelValue` to `null` or empty string to reset reCAPTCHA checkbox.
+
+
+# ChallengeV2
+
+<badge>
+
+v2
+
+</badge>
+
+Create invisible reCAPTCHA v2
+
+<tabs>
+<tabs-item label="Preview">
+<challenge-v2-demo>
+
+
+
+</challenge-v2-demo>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script setup lang="ts">
+import { RecaptchaV2State } from "#recaptcha";
+
+const map = {
+  [RecaptchaV2State.Init]: "Click to Challenge",
+  [RecaptchaV2State.Verified]: "Verified",
+  [RecaptchaV2State.Expired]: "Expired",
+  [RecaptchaV2State.Error]: "Error",
+};
+
+const response = ref();
+</script>
+
+<template>
+  <ChallengeV2 v-slot="{ state }" v-model="response">
+    <PrimaryButton
+      >{{ map[state] }}{{ response ? ` ${response.slice(0, 6)}...` : "" }}</PrimaryButton
+    >
+  </ChallengeV2>
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+## Props
+
+| **key** | **type** | **default** | **description** |
+| --- | --- | --- | --- |
+| `as` | string | `'div'` | What element to render |
+| `badge` | `'bottomright' \| 'bottomleft' \| 'inline'` | `'bottomright'` | Control the position of the badge that display the info about invisible reCAPTCHA |
+| `autoExecute` | boolean | `true` | Should vue-recaptcha execute challenge on click, if you set it to `false` you'll need to call the `execute` method in the slot |
+
+## `v-model`
+
+| **key** | **type** | **description** |
+| --- | --- | --- |
+| `modelValue` | string | The reCAPTCHA response |
+| `widgetId` | string | Widget id for reCAPTCHA checkbox |
+
+### About `modelValue`
+
+You can set `modelValue` to `null` or empty string to reset reCAPTCHA checkbox.
+
+## About the visible Badge for invisible reCAPTCHA
+
+You should be able to see the reCAPTCHA badge in the bottom right corner of this page. It is a mark displayed by Google when you use invisible reCAPTCHA. You can add the following CSS code to hide it.
+
+```css
+.grecaptcha-badge {
+  visibility: hidden;
+}
+```
+
+Please note that, according to Google's requirements, you will need to explicitly state that you are using reCAPTCHA. For more information, you can refer to this [link](https://developers.google.com/recaptcha/docs/faq#id-like-to-hide-the-recaptcha-badge.-what-is-allowed)
+
+## Slots
+
+### default
+
+This is the position that usually place a your submit button. When click on the content, `ChallengeV2` will automatically execute the reCAPTCHA challenge by default
+
+#### Slot API
+
+```typescript
+interface SlotApi {
+  /**
+   * widget id
+   */
+  widgetId: WidgetID | undefined;
+  /**
+   * reCAPTCHA state
+   */
+  state: RecaptchaV2State;
+
+  isError: boolean;
+  isExpired: boolean;
+  isVerified: boolean;
+
+  /**
+   * reset reCAPTCHA
+   */
+  reset: () => void;
+  /**
+   * execute challenge
+   */
+  execute: () => void;
+}
+```
+
+### `RecaptchaV2State`
+
+```ts
+export enum RecaptchaV2State {
+  Init = "init",
+  Verified = "verified",
+  Expired = "expired",
+  Error = "error",
+}
+```
+
+<mermaid>
+
+flowchart TD
+Init -->|Challenge| Verified
+Init -->|Challenge| Error
+Verified -->|Challenge expired| Expired
+Error -->|Reset| Init
+Verified -->|Reset| Init
+Expired -->|Reset| Init
+
+</mermaid>
+
+
+# ChallengeV3
+
+<badge>
+
+v3
+
+</badge>
+
+Create reCAPTCHA v3 challenge
+
+<tabs>
+<tabs-item label="Preview">
+<challenge-v3-demo>
+
+
+
+</challenge-v3-demo>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script lang="ts" setup>
+const response = ref();
+</script>
+
+<template>
+  <div>
+    <ChallengeV3 v-model="response" action="submit">
+      <PrimaryButton>{{
+        response ? `Get response: ${response.slice(0, 6)}...` : "click me"
+      }}</PrimaryButton>
+    </ChallengeV3>
+  </div>
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+## Props
+
+| **key** | **type** | **default** | **description** |
+| --- | --- | --- | --- |
+| `action` | string |  | The `action` for reCAPTCHA v3 |
+| `as` | string | `'div'` | What element to render |
+| `autoExecute` | boolean | `true` | Should vue-recaptcha execute challenge on click, if you set it to `false` you'll need to call the `execute` method in the slot |
+
+## `v-model`
+
+| **key** | **type** | **description** |
+| --- | --- | --- |
+| `modelValue` | string | The reCAPTCHA response |
+
+## Slots
+
+### default
+
+This is the position that usually place a your submit button. When click on the content, `ChallengeV3` will automatically execute the reCAPTCHA challenge by default
+
+#### Slot API
+
+```typescript
+interface SlotApi {
+  /**
+   * reCAPTCHA v3 response
+   */
+  response: string | undefined;
+  /**
+   * execute reCAPTCHA v3 challenge
+   */
+  execute: () => Promise<string>;
+}
+```
+
+
+# useRecaptchaProvider
+
+> The function that setup the required scripts for reCAPTCHA. It must be called in your app, or vue-recaptcha won't work.
+
+The function that setup the required scripts for reCAPTCHA. It must be called in your app, or vue-recaptcha won't work.
+
+```vue [Code]
+<script setup lang="ts">
+import { useRecaptchaProvider } from "vue-recaptcha";
+
+useRecaptchaProvider();
+</script>
+```
+
+
+# useChallengeV2
+
+<badge>
+
+v2
+
+</badge>
+
+## Description
+
+A composable to help you mount the reCAPTCHA checkbox or invisible reCAPTCHA
+
+## Input
+
+```ts
+interface RecaptchaV2CheckboxOptionsInput {
+  theme?: "dark" | "light";
+  size?: "compact" | "normal";
+  tabindex?: string;
+}
+
+interface RecaptchaV2InvisibleOptionsInput {
+  badge?: "bottomright" | "bottomleft" | "inline";
+  size: "invisible";
+  tabindex?: string;
+}
+
+export interface UseChallengeV2Input {
+  /**
+   * root to mount reCAPTCHA
+   */
+  root?: MaybeComputedRef<Element | undefined>;
+  /**
+   * Option that pass to reCAPTCHA render
+   */
+  options?: RecaptchaV2OptionsInput;
+}
+```
+
+## Return
+
+```ts
+export interface UseChallengeV2Return {
+  /**
+   * root element ref to mount reCAPTCHA
+   */
+  root: Ref<Element | undefined>;
+  /**
+   * reCAPTCHA widget id
+   */
+  widgetID: Ref<WidgetID | undefined>;
+
+  /**
+   * state of reCAPTCHA
+   */
+  state: Ref<RecaptchaV2State>;
+
+  /**
+   * the verified event
+   */
+  onVerify: EventHookOn<string>;
+  /**
+   * the expired event
+   */
+  onExpired: EventHookOn<void>;
+  /**
+   * the error event
+   */
+  onError: EventHookOn<Error>;
+
+  /**
+   * execute the challenge
+   */
+  execute: () => void;
+  /**
+   * reset reCAPTCHA
+   */
+  reset: () => void;
+}
+```
+
+About the `state` please see [here](../components/challenge-v2#recaptchav2state) for more details
+
+Please see [reCAPTCHA docs](https://developers.google.com/recaptcha/docs/display#render_param) for more information about the options.
+
+## About the visible Badge for invisible reCAPTCHA
+
+You should be able to see the reCAPTCHA badge in the bottom right corner of this page. It is a mark displayed by Google when you use invisible reCAPTCHA. You can add the following CSS code to hide it.
+
+```css
+.grecaptcha-badge {
+  visibility: hidden;
+}
+```
+
+Please note that, according to Google's requirements, you will need to explicitly state that you are using reCAPTCHA. For more information, you can refer to this [link](https://developers.google.com/recaptcha/docs/faq#id-like-to-hide-the-recaptcha-badge.-what-is-allowed)
+
+## Examples
+
+### Checkbox
+
+```vue
+<script>
+import { useChallengeV2 } from "vue-recaptcha";
+
+const { root, onVerify } = useChallengeV2({
+  options: {
+    theme: "light",
+    size: "normal",
+  },
+});
+
+onVerify((response) => {
+  // do something with response
+  console.log(response);
+});
+</script>
+
+<template>
+  <div ref="root" />
+</template>
+```
+
+### Invisible reCAPTCHA
+
+```vue
+<script>
+import { useChallengeV2 } from "vue-recaptcha";
+
+const { root, execute, onVerify } = useChallengeV2({
+  options: {
+    // It's important to pass `size: 'invisible'` to render a invisible reCAPTCHA
+    size: "invisible",
+  },
+});
+
+onVerify((response) => {
+  // do something with response
+  console.log(response);
+});
+</script>
+
+<template>
+  <div>
+    <button @click="execute">submit</button>
+    <!-- You must give an empty div to render the invisible reCAPTCHA -->
+    <div ref="root" />
+  </div>
+</template>
+```
+
+
+# useChallengeV3
+
+<badge>
+
+v3
+
+</badge>
+
+## Description
+
+A composable to help you execute the reCAPTCHA v3 challenge
+
+## Input
+
+- `action`: The action for reCAPTCHA v3
+
+## Return
+
+```ts
+export interface UseChallengeV3Return {
+  /**
+   * reCAPTCHA v3 response as ref
+   */
+  response: Ref<string | undefined>;
+  /**
+   * Execute the challenge
+   * @returns response for reCAPTCHA v3
+   */
+  execute: () => Promise<string>;
+}
+```
+
+## Usage
+
+```vue
+<script lang="ts" setup>
+import { useChallengeV3 } from "vue-recaptcha";
+
+const { execute } = useChallengeV3("submit");
+
+async function onSubmit() {
+  const response = await execute();
+
+  // do something with response
+  console.log(response);
+}
+</script>
+
+<template>
+  <div>
+    <button @click="onSubmit">submit</button>
+  </div>
+</template>
+```
+
+
+# Customize reCAPTCHA script loading
+
+> By default vue-recaptcha will use unhead to load the reCAPTCHA script.
+
+By default vue-recaptcha will use `unhead` to load the reCAPTCHA script.
+
+If you need to completely control how to load the reCAPTCHA script. You can use `createPlugin` to create a plugin with your own `loadScript` function.
+
+```ts
+import { onMounted } from "vue";
+import { defineScriptLoader, toQueryString } from "vue-recaptcha";
+
+// Define your own loadScript function
+const loadScript = defineScriptLoader((options) => {
+  // This function will be called by useRecaptchaProvider
+  return () => {
+    onMounted(() => {
+      // You can use any way to load the reCAPTCHA script
+      const script = document.createElement("script");
+      script.src = `${options.recaptchaApiURL}?${toQueryString(options.params)}`;
+      script.async = true;
+      script.defer = true;
+      if (options.nonce) script.nonce = options.nonce;
+
+      document.head.append(script);
+    });
+  };
+});
+
+const plugin = createPlugin(loadScript);
+```
+
+## The `defineScriptLoader` function and `ScriptLoaderOptions`
+
+```ts
+export interface RecaptchaParams {
+  // You must pass these two value as query string to reCAPTCHA
+  render: LiteralUnion<"explicit", string>;
+  onload: string;
+
+  // Below you can customize as you want
+  hl?: string | undefined;
+  trustedtypes?: "true" | undefined;
+  [k: string]: string | undefined;
+}
+
+export interface ScriptLoaderOptions {
+  /**
+   * you can use recaptcha.net instead of google.com, if you set recaptchaApiURL, this option will be ignored
+   */
+  useRecaptchaNet?: boolean;
+  /**
+   * you can use your own recaptcha api url, if you set this option, useRecaptchaNet will be ignored
+   */
+  recaptchaApiURL: string;
+  /**
+   * nonce for script tag
+   */
+  nonce?: string;
+  /**
+   * params for recaptcha api
+   */
+  params: RecaptchaParams;
+}
+
+/**
+ *  Helper function for define your own loadScript function
+ */
+function defineScriptLoader(fn: ScriptLoaderFactory): NormalizedScriptLoaderFactory;
+```
+
+
+# Vee Validation
+
+> Vee Validate is a plugin for form validation.
+
+[Vee Validate](https://vee-validate.logaretm.com/v4/) is a plugin for form validation.
+
+### Confirm user has clicked the checkbox before submit
+
+<tabs>
+<tabs-item label="Preview">
+<vee-validate-checkbox>
+
+
+
+</vee-validate-checkbox>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script setup lang="ts">
+import { useField, useForm } from "vee-validate";
+import * as yup from "yup";
+
+const { handleSubmit } = useForm({
+  validationSchema: yup.object({
+    name: yup.string().required(),
+    recaptcha: yup.string().required("Please verify you are human"),
+  }),
+});
+
+const { value: nameValue, errorMessage: nameError } = useField("name");
+const { value: recaptchaValue, errorMessage: recaptchaError } = useField<string>("recaptcha");
+
+const onSubmit = handleSubmit((values) => {
+  console.log(values);
+});
+</script>
+
+<template>
+  <form class="flex flex-col gap-2" @submit="onSubmit">
+    <div>
+      <input
+        v-model="nameValue"
+        class="border border-blue-400 p-1"
+        type="text"
+        placeholder="Your name"
+      />
+      <div v-if="nameError" class="text-red-400">
+        {{ nameError }}
+      </div>
+    </div>
+    <div>
+      <RecaptchaCheckbox v-model="recaptchaValue" />
+      <div v-if="recaptchaError" class="text-red-400">
+        {{ recaptchaError }}
+      </div>
+    </div>
+    <div>
+      <PrimaryButton type="submit"> Submit </PrimaryButton>
+    </div>
+  </form>
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+### Execute challenge when user submit form
+
+<tabs>
+<tabs-item label="Preview">
+<vee-validate-invisible>
+
+
+
+</vee-validate-invisible>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script setup lang="ts">
+import { useField, useForm } from "vee-validate";
+import * as yup from "yup";
+import { until } from "@vueuse/core";
+
+const { handleSubmit } = useForm({
+  validationSchema: yup.object({
+    name: yup.string().required(),
+  }),
+});
+
+const { value: nameValue, errorMessage: nameError } = useField("name");
+
+const response = ref();
+
+const onSubmit = handleSubmit(async (values) => {
+  await until(response).changed();
+  console.log({ ...values, response: response.value });
+});
+</script>
+
+<template>
+  <form class="flex flex-col gap-2" @submit="onSubmit">
+    <div>
+      <input
+        v-model="nameValue"
+        class="border border-blue-400 p-1"
+        type="text"
+        placeholder="Your name"
+      />
+      <div v-if="nameError" class="text-red-400">
+        {{ nameError }}
+      </div>
+    </div>
+    <div>
+      <RecaptchaChallengeV2 v-model="response">
+        <PrimaryButton type="submit"> Submit </PrimaryButton>
+      </RecaptchaChallengeV2>
+    </div>
+  </form>
+</template>
+```
+
+</tabs-item>
+</tabs>
+
+
+# vue-recaptcha document
+
+<u-page-hero :links="[{"label":"Get Started","to":"https://dansnow.github.io/vue-recaptcha/guide","color":"primary"},{"label":"Open on GitHub →","to":"https://github.com/DanSnow/vue-recaptcha","target":"_blank","color":"neutral","variant":"subtle"}]">
+<template v-slot:title="">
+
+vue-recaptcha
+
+</template>
+
+<template v-slot:description="">
+
+Make Google's reCAPTCHA easy to use in Vue.js/Nuxt.js
+
+</template>
+</u-page-hero>
+
+<u-page-section>
+<div className="w-full,max-w-md,mx-auto">
+<tabs>
+<tabs-item label="Preview">
+<div className="flex,justify-center">
+<recaptcha-checkbox>
+
+
+
+</recaptcha-checkbox>
+</div>
+</tabs-item>
+
+<tabs-item label="Code">
+
+```vue
+<script setup>
+// Nuxt: skip the import and
+// use <RecaptchaCheckbox />
+import { Checkbox } from "vue-recaptcha";
+</script>
+
+<template>
+  <Checkbox />
+</template>
+```
+
+</tabs-item>
+</tabs>
+</div>
+
+<card-group>
+<card title="reCAPTCHA v2">
+
+The "I'm not a robot" checkbox
+
+</card>
+
+<card title="reCAPTCHA v3">
+
+Determinate if user is human without interrupt the user flow
+
+</card>
+
+<card title="Nuxt integration">
+
+Use reCAPTCHA in Nuxt.js
+
+</card>
+</card-group>
+</u-page-section>
+
+## Resources for Agents
+
+- [API catalog: every service document this site publishes](https://dansnow.github.io/vue-recaptcha/.well-known/api-catalog)
+- [Sitemap (XML)](https://dansnow.github.io/vue-recaptcha/sitemap.xml)
+- [Sitemap (Markdown): every page on the site](https://dansnow.github.io/vue-recaptcha/sitemap.md)
+- [MCP server card: MCP endpoint at https://dansnow.github.io/vue-recaptcha/mcp](https://dansnow.github.io/vue-recaptcha/.well-known/mcp/server-card.json)
+- [MCP endpoint (streamable HTTP)](https://dansnow.github.io/vue-recaptcha/mcp)
+- [llms.txt: index of the documentation for LLMs](https://dansnow.github.io/vue-recaptcha/llms.txt)
+- [llms-full.txt: the full documentation as a single file](https://dansnow.github.io/vue-recaptcha/llms-full.txt)
+- [OpenAPI document: every route this site serves to agents](https://dansnow.github.io/vue-recaptcha/openapi.json)

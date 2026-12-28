@@ -1,0 +1,2 @@
+import{i}from"./CzwjFa9w.js";import{t}from"./2BG71eGr.js";function n(t,n,r){let e=n;for(;;){for(;i(t.charCodeAt(e));)e++;if(!t.startsWith(`%%`,e)||t[e+2]===`{`&&r.has(e))return e;let n=t.indexOf(`
+`,e);if(n===-1)return t.length;e=n}}function r(i,t,r){let e=new Set(r.directives.map(i=>i.range.start)),a=n(i,t,e);for(let{range:t}of r.directives)if(!(t.end<=a)){if(t.start>a)break;a=n(i,t.end,e)}return a}function e(i,n){let e=r(i,n.bodyStart,n),a=t(i,e);return a!==-1&&(e=r(i,a,n)),e}export{e as t};

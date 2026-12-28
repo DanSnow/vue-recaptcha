@@ -1,0 +1,1 @@
+function e(e){return e<128?e===32||e>=9&&e<=13:e===160||e===5760||e>=8192&&e<=8202||e===8232||e===8233||e===8239||e===8287||e===12288||e===65279}function t(e){return e>=48&&e<=57}function n(e){return e>=65&&e<=90||e>=97&&e<=122}function r(e){return n(e)||t(e)||e===95}function i(e){return e===32||e===9}export{r as a,e as i,t as n,n as r,i as t};

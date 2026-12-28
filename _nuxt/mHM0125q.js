@@ -1,0 +1,1 @@
+function e(e,t){let n=t&&t.width>e.width+.01?t.width:e.width,r=t&&t.height>e.height+.01?t.height:e.height;return{width:n,height:r,dx:(n-e.width)/2,dy:(r-e.height)/2}}export{e as t};

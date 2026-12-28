@@ -1,0 +1,2 @@
+//# allFunctionsCalledOnLoad
+import{Ai as e,Di as a,Wi as n,ii as r,p as i}from"#entry";import{t}from"./D82vix9Q.js";var o=i({},[[`render`,function(i,o){return a(),r(t,{class:`flex-1 min-h-auto`},{default:n(()=>[e(i.$slots,`default`)]),_:3})}]]);export{o as default};

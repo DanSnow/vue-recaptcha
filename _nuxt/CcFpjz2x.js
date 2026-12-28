@@ -1,0 +1,1 @@
+import{d as e,i}from"./2BG71eGr.js";function n(n,r){if(!n.startsWith(`@{`)||!n.endsWith(`}`))return;let{value:t,diagnostics:a}=i(n.slice(1));if(!a.some(e=>e.severity===`error`)&&e(t)&&Object.keys(t).length===1)return r.find(e=>e===t.view)}function r(e){return n(e,[`collapsed`])!==void 0}export{r as n,n as t};

@@ -1,0 +1,1 @@
+import{n}from"./BpuIUNsD.js";import{t}from"./CT-rcZkb.js";var e=`﷐`;function r(r,i,a,o,s=n=>n){if(!function(n,t,e,r){for(let i=t;i<e;i++)if(n.charCodeAt(i)===r)return!0;return!1}(r,i,a,35))return s(n(r,i,a,o));let c=``,l=i;for(let t=i;t<a;t++)r.charCodeAt(t)===38&&(c+=n(r,l,t,o)+n(r,t,t+1,o).replace(`&`,e),l=t+1);return c+=n(r,l,a,o),t(s(c)).replaceAll(e,`&`)}export{r as t};

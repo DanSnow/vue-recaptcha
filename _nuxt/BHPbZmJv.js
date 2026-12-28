@@ -1,0 +1,1 @@
+import{cr as e,lr as t}from"#entry";var n=t({name:`English (United Kingdom)`,code:`en-GB`,messages:e.messages});export{n as default};

@@ -1,0 +1,1 @@
+import{r}from"./CT-rcZkb.js";function t(t){return!t.includes(`ﬂ`)&&!t.includes(`¶ß`)?t:t.replace(/ﬂ°(?!°)(\w+)¶ß/g,(t,n)=>r(`&${n};`,0)?t:`#${n};`).replace(/ﬂ°°/g,`&#`).replace(/ﬂ°/g,`&`).replace(/¶ß/g,`;`)}var n=t=>t.includes(`#`)?t.replace(/#(\w+);/g,(t,n)=>{let e=/^\d+$/.test(n)?`&#${n};`:`&${n};`;return e[1]===`#`||r(e,0)?e:t}):t;export{t as n,n as t};

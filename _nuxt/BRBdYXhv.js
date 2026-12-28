@@ -1,0 +1,1 @@
+import{t}from"./BuEffVoM.js";async function e(e,n,r,i){if(!e.ascii&&!n.loadAscii)return;let a=e[t];a&&!i.has(e)&&i.set(e,await a());let o=e.ascii?.bind(e)??r.hook;if(o||!n.loadAscii)return o;let s=await n.loadAscii();if(typeof s!=`function`)throw TypeError(`The ascii entry of "${n.id}" has no ascii function`);return r.hook=s,s}export{e as loadAscii};

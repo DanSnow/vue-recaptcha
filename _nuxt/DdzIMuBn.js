@@ -1,1 +1,0 @@
-import{r as n}from"./KOB1gp2P.js";import a from"./DGJY3SKe.js";import{z as s,A as t,B as e,q as i,y as p}from"./d3k7CrDI.js";import"./BN_7HF1G.js";const d={__name:"ProseWarning",setup(c){const o=s();return(r,f)=>(p(),t(a,{color:"warning",icon:i(o).ui.icons.warning},{default:e(()=>[n(r.$slots,"default",{mdcUnwrap:"p"})]),_:3},8,["icon"]))}};export{d as default};

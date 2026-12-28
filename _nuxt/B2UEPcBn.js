@@ -1,1 +1,0 @@
-import{_ as o}from"./CsVDCj4B.js";import{_ as a,y as n,A as r,B as s,r as _}from"./d3k7CrDI.js";const c={};function f(t,l){const e=o;return n(),r(e,null,{default:s(()=>[_(t.$slots,"default")]),_:3})}const m=a(c,[["render",f]]);export{m as default};

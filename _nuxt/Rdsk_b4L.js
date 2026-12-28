@@ -1,0 +1,1 @@
+import{Ai as e,Di as t,oi as n,p as r}from"#entry";var i={},a={class:`px-2 py-1 rounded bg-teal-600 text-white`},o=Object.assign(r(i,[[`render`,function(r,i){return t(),n(`button`,a,[e(r.$slots,`default`)])}]]),{__name:`PrimaryButton`});export{o as t};
