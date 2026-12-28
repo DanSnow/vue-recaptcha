@@ -20,6 +20,7 @@ export interface RecaptchaContext {
   isReady: Ref<boolean>;
   proxy: RecaptchaProxy;
   scriptInjected: boolean;
+  scriptAutoInjected: boolean;
   useScriptProvider: () => void;
   options: RecaptchaOptions;
 }

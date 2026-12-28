@@ -38,7 +38,8 @@ export function createPlugin(plugins: RecaptchaPlugin[] = []): Plugin<[Recaptcha
 
       app.provide(RecaptchaContextKey, {
         isReady,
-        scriptInjected: _scriptLoaded,
+        scriptInjected: false,
+        scriptAutoInjected: _scriptLoaded,
         proxy: createRecaptchaProxy(isReady, getRecaptcha),
         useScriptProvider: scriptLoader(opt.loaderOptions),
         options: opt,
