@@ -1,14 +1,14 @@
 packages:
   - packages/*
 allowBuilds:
-  '@parcel/watcher': true
+  "@parcel/watcher": true
   better-sqlite3: true
   esbuild: true
   sharp: true
   vue-demi: true
 
 onlyBuiltDependencies:
-  - '@parcel/watcher'
+  - "@parcel/watcher"
   - better-sqlite3
   - esbuild
   - sharp
