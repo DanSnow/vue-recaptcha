@@ -220,8 +220,8 @@ importers:
         specifier: ^4.13.3
         version: 4.13.3(68735b9a435239f12155f50d99b2cf9f)
       '@vueuse/nuxt':
-        specifier: 14.3.0
-        version: 14.3.0(8803f5b9fa91064c1656b666eaba40fb)
+        specifier: 14.4.0
+        version: 14.4.0(8803f5b9fa91064c1656b666eaba40fb)
       docus:
         specifier: ^5.15.1
         version: 5.15.1(8d26f69ccf4898bb5eccf9abb50b75ac)
@@ -3858,11 +3858,6 @@ packages:
   '@vueuse/core@10.11.1':
     resolution: {integrity: sha512-guoy26JQktXPcz+0n3GukWIy/JDNKti9v6VEMu6kV2sYBsWuGiTU8OWdg+ADfUbHg3/3DlqySDe7JmdHrktiww==}
 
-  '@vueuse/core@14.3.0':
-    resolution: {integrity: sha512-aHfz47g0ZhMtTVHmIzMVpJy8ePhhOy68GY5bv110+5DVtZ+W7BsOx+m61UNQqfrWyPztIHIanWa3E2tib3NFIw==}
-    peerDependencies:
-      vue: ^3.5.0
-
   '@vueuse/core@14.4.0':
     resolution: {integrity: sha512-X4WHz1HlCzCBoYXesUkifzzWBAcZgXG8Fi5iNPQg/epdzOB3gu8Fawj3hvuwYR1nGcXGnvxwYYcUC/71++svtQ==}
     peerDependencies:
@@ -3919,9 +3914,6 @@ packages:
   '@vueuse/metadata@10.11.1':
     resolution: {integrity: sha512-IGa5FXd003Ug1qAZmyE8wF3sJ81xGLSqTqtQ6jaVfkeZ4i5kS2mwQF61yhVqojRnenVew5PldLyRgvdl4YYuSw==}
 
-  '@vueuse/metadata@14.3.0':
-    resolution: {integrity: sha512-BwxmbAzwAVF50+MW57GXOUEV61nFBGnlBvrTqj49PqWJu3uw7hdu72ztXeZ33RdZtDY6kO+bfCAE1PCn88Tktw==}
-
   '@vueuse/metadata@14.4.0':
     resolution: {integrity: sha512-swx/255R6JyHZFJhx845iz5CRWDZdCfvkZOpACWc5+c5WHcG24mv8gUT1WIdFQaHt6dq79rvILd9QnCWiyVm9g==}
 
@@ -3929,19 +3921,14 @@ packages:
     resolution: {integrity: sha512-yHKFelRTdQdp7vdjXXEw68Wh9v8OgyxWm1v1aHbGM6Z4qbqHhB6QgB8MTNB76pZYh22wPeALCdr8qjShlxPBHA==}
     engines: {node: '>=22'}
 
-  '@vueuse/nuxt@14.3.0':
-    resolution: {integrity: sha512-Uxaz/DsNa3i7vHTSjZin5R17R5pt+MtpAifsfqhV1qiBZti1wYv+/S3xysCMHuuiWyLIbbignKxIsgG9ul5kEA==}
+  '@vueuse/nuxt@14.4.0':
+    resolution: {integrity: sha512-97At9ad6UvEB73vH1/h2yYTRZM7uPchzo7s2jRLwKWWHRZXGdzTn8AtpSwZVIAaXJTDcpiqzo9Inhd8v50mkMg==}
     peerDependencies:
-      nuxt: ^3.0.0 || ^4.0.0-0
+      nuxt: ^3.0.0 || ^4.0.0-0 || ^5.0.0-0
       vue: ^3.5.0
 
   '@vueuse/shared@10.11.1':
     resolution: {integrity: sha512-LHpC8711VFZlDaYUXEBbFBCQ7GS3dVU9mjOhhMhXP6txTV4EhYQg/KGnQuvt/sPAtoUKq7VVUnL6mVtFoL42sA==}
-
-  '@vueuse/shared@14.3.0':
-    resolution: {integrity: sha512-bZpge9eSXwa4ToSiqJ7j6KRwhAsneMFoSz3LMWKQDkqimm3D/tbFlrklrs/IOqC8tEcYmXQZJ6N0UrjhBirVCg==}
-    peerDependencies:
-      vue: ^3.5.0
 
   '@vueuse/shared@14.4.0':
     resolution: {integrity: sha512-JRgY90Sz8DDtPMsaDflvPMp9xYk69JZAmbuDvAquUVXKr2gEjqtzGNTTthLfckH0BzBqvnu31gb4a8TGLRe79g==}
@@ -11818,13 +11805,6 @@ snapshots:
       - '@vue/composition-api'
       - vue
 
-  '@vueuse/core@14.3.0(vue@3.5.48(typescript@6.0.3))':
-    dependencies:
-      '@types/web-bluetooth': 0.0.21
-      '@vueuse/metadata': 14.3.0
-      '@vueuse/shared': 14.3.0(vue@3.5.48(typescript@6.0.3))
-      vue: 3.5.48(typescript@6.0.3)
-
   '@vueuse/core@14.4.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
       '@types/web-bluetooth': 0.0.21
@@ -11849,17 +11829,15 @@ snapshots:
 
   '@vueuse/metadata@10.11.1': {}
 
-  '@vueuse/metadata@14.3.0': {}
-
   '@vueuse/metadata@14.4.0': {}
 
   '@vueuse/metadata@15.1.0': {}
 
-  '@vueuse/nuxt@14.3.0(8803f5b9fa91064c1656b666eaba40fb)':
+  '@vueuse/nuxt@14.4.0(8803f5b9fa91064c1656b666eaba40fb)':
     dependencies:
       '@nuxt/kit': 4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.2)(jiti@2.7.0)(magic-string@1.5.3)(mlly@1.8.2)(oxc-parser@0.163.0)(rolldown@1.6.0)(unplugin@3.8.0(esbuild@0.28.2)(rolldown@1.6.0)(rollup@4.71.1)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
-      '@vueuse/core': 14.3.0(vue@3.5.48(typescript@6.0.3))
-      '@vueuse/metadata': 14.3.0
+      '@vueuse/core': 14.4.0(vue@3.5.48(typescript@6.0.3))
+      '@vueuse/metadata': 14.4.0
       local-pkg: 1.2.1
       nuxt: 4.7.1(@babel/plugin-syntax-jsx@7.29.17(@babel/core@7.29.21(supports-color@10.2.2)))(@babel/plugin-syntax-typescript@7.29.17(@babel/core@7.29.21(supports-color@10.2.2)))(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.48)(acorn@8.19.2)(bare-buffer@3.7.4)(better-sqlite3@12.6.2)(confbox@0.3.2)(db0@0.3.4(better-sqlite3@12.6.2))(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(lightningcss@1.33.0)(mlly@1.8.2)(oxc-parser@0.163.0)(oxlint@1.99.0(oxlint-tsgolint@7.1.2000))(rolldown@1.6.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.6.0)(rollup@4.71.1))(rollup@4.71.1)(srvx@1.0.11)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.5(typescript@6.0.3))(yaml@2.9.1)
       vue: 3.5.48(typescript@6.0.3)
@@ -11881,10 +11859,6 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
-
-  '@vueuse/shared@14.3.0(vue@3.5.48(typescript@6.0.3))':
-    dependencies:
-      vue: 3.5.48(typescript@6.0.3)
 
   '@vueuse/shared@14.4.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
