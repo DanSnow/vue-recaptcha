@@ -32,7 +32,7 @@ export default defineNuxtModule<ModuleOptions>({
     name: "vue-recaptcha",
     configKey: "recaptcha",
     compatibility: {
-      nuxt: "^3.0.0",
+      nuxt: "^3.0.0 || ^4.0.0",
     },
   },
   defaults: {
@@ -40,22 +40,20 @@ export default defineNuxtModule<ModuleOptions>({
     installPlugin: true,
     _globalComponent: false,
   },
-  async setup(opt) {
+  setup(opt) {
     const logger = useLogger("vue-recaptcha");
     const nuxt = useNuxt();
     const resolver = createResolver(import.meta.url);
     nuxt.options.build.transpile.push(resolver.resolve("."), "vue-recaptcha");
 
-    await Promise.all(
-      Object.entries(COMPONENTS).map(([name, component]) =>
-        addComponent({
-          name,
-          global: opt._globalComponent,
-          filePath: resolver.resolve("."),
-          export: component,
-        }),
-      ),
-    );
+    for (const [name, component] of Object.entries(COMPONENTS)) {
+      addComponent({
+        name,
+        global: opt._globalComponent,
+        filePath: resolver.resolve("."),
+        export: component,
+      });
+    }
 
     addImports([
       {

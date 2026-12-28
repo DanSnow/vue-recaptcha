@@ -14,7 +14,7 @@ export function useRecaptchaProvider() {
     warn("`useRecaptchaProvider` is used multiple time");
   } else {
     ctx.scriptInjected = true;
-    ctx.useScriptProvider();
+    if (!ctx.scriptAutoInjected) ctx.useScriptProvider();
 
     onMounted(() => {
       checkRecaptchaLoad();

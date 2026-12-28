@@ -1,234 +1,167 @@
 ---
 name: spectra-apply
-description: "Implement or resume tasks from an OpenSpec change"
+description: "Implement or resume tasks for an identified Spectra change. Use when an identified Spectra change is ready for implementation or its task work is continuing"
+argument-hint: "[change-name]"
 license: MIT
-compatibility: Requires openspec CLI.
+compatibility: Requires spectra CLI.
 metadata:
   author: spectra
   version: "1.0"
   generatedBy: "Spectra"
 ---
 
-Implement tasks from an OpenSpec change.
+Implement a Spectra change's tasks.
 
-**Input**: Optionally specify a change name (e.g., `/spectra:apply add-auth`). If omitted, check if it can be inferred from conversation context. If vague or ambiguous you MUST prompt for available changes.
+**Input:** Optional change name.
 
-**Task tracking is file-based only.** The tasks file's markdown checkboxes (`- [ ]` / `- [x]`) are the single source of truth for progress. Do NOT use any external task management system, built-in task tracker, or todo tool. When a task is done, edit the checkbox in the tasks file — that is the only way to record progress.
+**Task tracking:** `tasks.md` checkboxes are truth. Attribute files by task baseline or explicit paths, never the whole dirty tree. `<task-number>` is the number written before the task in `tasks.md`, e.g. `2.1`; use the task's 1-based position only when it has no number or the number repeats.
 
-**Prerequisites**: This skill requires the `spectra` CLI. If any `spectra` command fails with "command not found" or similar, report the error and STOP.
+An implementation checkbox records its delivered implementation and permitted checks. Owner verification records its own result separately; a completed implementation stays checked while owner checks remain pending.
+
+**Prerequisites**: the `spectra` CLI. When `spectra` is not found, check its install location: `%LOCALAPPDATA%\Spectra\spectra.exe` on Windows, `~/.local/bin/spectra` on macOS. When that file runs, use its full path in place of `spectra` for every remaining command, and tell the user once that `spectra` is not on this agent's PATH: fully quitting and reopening the agent (closing its window can leave it running) makes it read the current PATH. When neither runs, report the error and STOP.
+
+## Write for the reader
+
+The reader is using Spectra for the first time: they know their own project and have not learned this workflow's vocabulary. Every user-visible message is written so that reader can act on it.
+
+### Conversation language
+
+Use the active conversation language for user-visible analysis, questions, labels, and conclusion. Resolve it in this order: an explicit language instruction for subsequent user-visible output; the primary natural language of the current user request; the most recently established conversation language when the request is mixed or contains only technical identifiers. Keep established Traditional Chinese or English. User context selects it independently of the internal template and repository artifact locale; artifacts use the locale returned by `spectra instructions`.
+
+### Plain wording
+
+- Lead with what happened and what the reader does next; evidence and detail follow.
+- Keep a term only when the reader can see it on screen, type it in a command, or open it as a file (change, spec, proposal, tasks, archive, CLI output such as Critical). Explain it in one clause the first time it appears.
+- Every other term belongs to this workflow, so say what it means for the reader: "scenario coverage" becomes "which spec scenarios have a test"; RED becomes "the new test failed before the change, as intended".
+- Write headings, table columns, and labels as plain descriptions in the conversation language; section names in this template stay internal.
+- Commands, paths, identifiers, and required handoff lines stay verbatim.
+- Emphasis, grouping, and pointing are carried by the words and the structure alone: a heading, a list, a table cell, bold text, or the sentence itself.
 
 **Steps**
 
 1. **Select the change**
 
-   If a name is provided, use it. Otherwise:
-   - Infer from conversation context if the user mentioned a change
-   - Auto-select if only one active change exists
-   - If ambiguous, run `spectra list --json` to get available changes and use the **AskUserQuestion tool** to let the user select
+   Use an explicit name, else a unique confirmed conversation target. If unresolved, list and auto-select only one candidate, otherwise ask.
+   When listing candidates, run `spectra list --changes --parked --json`. Use both `changes` and `parked` and label parked entries.
+   - Ambiguous: ask for the target. Empty: suggest `/spectra-propose` and STOP.
 
-   Always announce: "Using change: <name>" and how to override (e.g., `/spectra:apply <other>`).
+   Announce "Using change: <name>"; override `/spectra-apply <other>`.
 
-   After selecting the change, mark it as in-progress:
+2. **Check status and parking**
 
-   ```bash
-   spectra in-progress add "<name>"
-   ```
+   After selection, run `spectra status --change "<name>" --json` and `spectra list --parked --json`. Use Step 1 results only to choose the change. Check the selected name in the fresh `parked` list. Stop on command errors.
 
-   This is a silent operation — do not show the output to the user.
+   If parked, disclose parking and restore when already explicitly requested. A known refusal blocks restore. With missing authorization, ask before:
 
-2. **Check status to understand the schema**
+   `spectra unpark "<name>"`, `spectra in-progress add "<name>"`, then `spectra status --change "<name>" --json`.
 
-   ```bash
-   spectra status --change "<name>" --json 2>/dev/null
-   ```
+   Else run `spectra in-progress add "<name>"` silently. Keep schemaName/tasks artifact.
 
-   **If the command fails**: show the error and STOP.
+3. **Load compact instructions and preflight**
 
-   **If the command succeeds**, check whether the change is parked (status can succeed even for parked changes):
+   - **Initial completion check**: run `spectra instructions apply --change "<name>" --json --summary`.
+     - If `state: "all_done"`: report existing completion and verification evidence (missing execution: not-run), give step 7's handoff, and STOP before implementation preflight/analyze.
+   - Otherwise run `spectra instructions apply --change "<name>" --json --compact`.
+     - Read `tasks.md` at `contextFiles.tasks` and follow the returned diagnostics, preflight, and instruction.
+     - `blocked`: report `blockedReason`. For missing artifacts, suggest `/spectra-propose`. STOP.
+     - `all_done`: take the same exit as the initial completion check.
+     - **Preflight**: continue on clean. Summarize warnings. For critical findings, list missing files/source artifacts and ask whether to continue.
+   - **Analyze**: run `spectra analyze <name> --json` and summarize Warning/Suggestion findings. For Critical, give the location and recommendation, then ask whether to fix, continue, or stop.
+   - **Dormancy**: use the CLI `dormancy` result. Core owns dates/history.
+     - `triggered`: run `spectra drift <name> --json` before tasks.
+     - `fresh`: skip full drift.
+     - `unknown`: report its reason.
+     - Surface findings and continue authorized apply unless a new decision is needed.
 
-   ```bash
-   spectra list --parked --json
-   ```
+   **Context validity**: if full required content remains loaded with matching version/content fingerprints, reuse without another identical file read. On file changes, when compaction removes needed content, or if identity is uncertain, reload affected content before editing or checking. Necessary rereads remain allowed. With matching identities for relevant source/tests/config/environment and recorded command/scope/result source, reuse valid results without rerunning the gate; missing or stale evidence remains unverified and needs affected checks.
+4. **Read context and project preferences**
 
-   Look for the change name in the `parked` array of the JSON output.
-   - **If the change IS in the parked list** (it's parked):
-     Inform the user that this change is currently shelved ("暫存" in the app).
-     Use the **AskUserQuestion tool** to ask whether to continue.
-     Use the app's own terminology — in Chinese locales, park = 暫存.
-     Two options:
-     - **Continue**: Un-shelve the change and proceed with apply
-     - **Cancel**: Stop the workflow
+   Read `contextFiles` and `.spectra.yaml`, using the context validity rule:
 
-     If the user chooses to continue:
+   - `tdd: true`: fetch `spectra instructions --skill tdd --agent claude` once; use Red-Green-Refactor per task.
+   - `audit: true`: fetch `spectra instructions --skill audit --agent claude` once; follow its checklist while implementing each task.
+   - Dispatch together those pending tasks whose prerequisites are all complete and which share no dependency edge with each other. Grouping does not depend on tasks being adjacent in the file. Where the environment lacks parallel execution, run them in order without reporting an error.
 
-     ```bash
-     spectra unpark "<name>"
-     ```
+   Display schema, pending tasks, `progress.complete`/`progress.total` and `progress.remaining`; checkboxes are task truth, CLI provides totals.
 
-     Then re-run `spectra status --change "<name>" --json` and continue normally.
+5. **Implement pending tasks**
 
-     If there is no AskUserQuestion tool available (non-Claude-Code environment):
-     Inform the user that the change is shelved and they need to un-shelve it in Spectra first.
-     STOP.
+   Follow task order unless parallel dispatch applies.
 
-   - **If the change is NOT in the parked list**: proceed normally.
+   **Parallel worker packet** (one task):
 
-   Parse the JSON to understand:
-   - `schemaName`: The workflow being used (e.g., "spec-driven")
-   - Which artifact contains the tasks (typically "tasks" for spec-driven, check status for others)
+   - task number and complete description
+   - allowed scope and target files
+   - relevant Implementation Contract excerpt
+   - relevant Requirement, Scenario, and Example blocks
+   - verification commands
+   - explicit execution restrictions and owner-reserved checks; return unexecuted commands with the restriction as evidence
+   - active TDD and audit flags, and the root-cause fix rule below
 
-3. **Get apply instructions**
+   Exclude unrelated tasks, complete proposal, complete design, and unrelated spec set. Workers must not run `spectra task start` or `spectra task done`; return touched files, verification evidence, unresolved blockers. Missing/conflicting context: stop without guessing; main supplies relevant excerpts or reports the blocker.
 
-   ```bash
-   spectra instructions apply --change "<name>" --json
-   ```
+   **Main-thread completion**
 
-   This returns:
-   - Context file paths (varies by schema)
-   - Progress (total, complete, remaining)
-   - Task list with status
-   - Dynamic instruction based on current state
+   Only the main thread attributes tasks. Before dispatch/edits: `spectra task start --change "<name>" <task-number>`. Incomplete work stays pending.
 
-   **Handle states:**
-   - If `state: "blocked"` (missing artifacts): show message, suggest using `/spectra:propose` to create the change artifacts first
-   - If `state: "all_done"`: congratulate, suggest archive
-   - Otherwise: proceed to implementation
+   For every task:
 
-4. **Read context files**
+   1. Announce; review task/design/specs under context validity. **Read the Implementation Contract for this task before editing any source file.** If absent, use `tasks.md`; unclear criteria block work.
+      **Classify by the deliverable**, not the word "owner": an implementation with a note such as "verification performed by owner" can finish before that verification. A task delivering an executed verification result stays pending until that result exists. An explicit condition such as "mark done only after owner acceptance" remains binding until satisfied or explicitly changed by the user. Continue other authorized dependency-ready tasks.
+   2. For `## Design Source`, read `.spectra/design-cache/<name>/*.dc.html` under the validity rule. Missing source: pause and ask to re-provide it; never guess visual values.
+   3. A path-only/vague task, contract conflict or refuted premise (disproved savings/mechanism) blocks work. Pause, report evidence and propose an artifact update; never edit artifacts silently.
+   4. Check reuse/patterns, scope, efficiency, and placeholders. For the first TDD tests, use `##### Example:` GIVEN/WHEN/THEN values.
 
-   Read the files listed in `contextFiles` from the apply instructions output.
-   The files depend on the schema being used:
-   - **spec-driven**: proposal, specs, design, tasks
-   - Other schemas: follow the contextFiles from CLI output
+      With any TDD setting, copy the capability folder and heading names from the delta spec for both markers. For an example, append ` / <example>`.
 
-5. **Check project preferences**
+      Before deciding an exclusion, reuse the current test scope criterion if already loaded (including from TDD). Otherwise fetch `spectra instructions --skill test-scope --agent claude`.
 
-   Read `openspec/config.yaml` in the project root.
-   If `tdd: true` is set, apply TDD discipline throughout implementation:
-   - For each task, write a failing test FIRST, then implement to make it pass
-   - Fetch TDD instructions by running `spectra instructions --skill tdd`, then follow the Red-Green-Refactor cycle
-   - For bug fixes, reproduce the bug with a failing test before fixing
+      - `spectra-scenario: <capability> / <scenario> [ / <example>]`: above each test you write or change, add one comment line per scenario or example it verifies. Start the line with `//`, `#`, `--`, `;`, `/*`, `*`, or `<!--`.
+      - `spectra-exclude: <capability> / <scenario> [ / <example>] | <ground>`: for a scenario or example the test scope criterion excludes, record this as a bullet with its ground under the task in `tasks.md` so `/spectra-verify` recognizes it. Report required behavior as unverified when the test environment cannot observe it.
 
-   If `audit: true` is set, apply sharp-edges discipline throughout implementation:
-   - When designing APIs or interfaces, evaluate through 3 adversary lenses (Scoundrel, Lazy Developer, Confused Developer)
-   - When adding configuration options, verify defaults are secure and zero/empty values are safe
-   - When accepting parameters, check for type confusion and silent failures
-   - Fetch audit instructions by running `spectra instructions --skill audit`, follow the discipline checklist (not the standalone 3-agent workflow)
+   5. Capture the baseline as above.
+   6. Change only what the task's behavior requires; fix defects you meet under the root-cause fix rule below.
+   7. **Verify before marking done**
+      - Review `tasks.md` and the Implementation Contract under the validity rule.
+      - For implementation, confirm every implementation requirement and required test file, then run authorized relevant checks and require their success. Missing implementation or an unresolved relevant failure keeps the task pending. Passing verification does not settle a refuted premise.
+      - With `tdd: true`, a test the task names whose subject the test scope criterion excludes is met by its recorded exclusion ground. Report that test with its ground when marking the task done.
+      - Checks explicitly reserved for the owner remain not-run. Record task number, command/manual action and reason as non-checkbox evidence in `tasks.md`, or reference a separate owner task with that information. Preserve task wording, numbering and dependencies.
+      - Owner restrictions defer execution. Required test code, authorized checks and known failures retain their obligations. Verification deliverables and explicit owner completion gates still require their actual results.
+      - Once the implementation criteria are met, proceed to task done without waiting for owner results, another permission request, or an ingest rewrite. For example, check 1.1 after its implementation checks and leave owner app acceptance 2.1 pending.
+   8. A worker's task: `spectra task done --change "<name>" <task-number> --file <path>`; repeat `--file` for every worker-reported touched path. Your own task with a baseline: omit `--file`; without one, repeat `--file <path>` for attributable source/tests. With no baseline or explicit files, update only the checkbox; never attribute the whole dirty tree.
 
-   If `parallel_tasks: true` is set, check whether consecutive pending tasks have `[P]` markers (format: `- [ ] [P] Task description`). You SHALL dispatch consecutive `[P]` tasks as parallel agents. Only fall back to sequential when tasks have a data dependency (one task's output is another's input) or when tasks modify overlapping regions of the same file. Targeting the same file alone is NOT a reason to skip parallel dispatch — if the modified regions are disjoint, dispatch in parallel. If the environment does not support parallel execution, ignore `[P]` markers and execute tasks sequentially.
+   **Classify failures before pausing**:
+   - Expected behavioral RED: retain the failure evidence and continue to GREEN.
+   - Setup/syntax failure is not RED; repair in-scope causes and retry the focused test.
+   - Recoverable compile/test failures: at most 2 evidence-driven repair attempts; rerun only affected commands. Stop when the same failure recurs without new evidence.
+   - Exhausted repair, missing external capability, unresolved contract, refuted task premise or a root cause outside the task's scope: report observations, repairs and next decision as a blocker; never edit artifacts silently. Pause on user interruption.
 
-6. **Show current progress**
+   **Root-cause fix**: fix a defect where its cause originates, changing only what that fix requires. A cause in code shared by several callers is fixed at the shared site; report the callers whose behavior changes with it. A separate site repeating the mistake is a same-pattern issue to report. The fix's size (files touched, tasks added, time spent) is an invalid ground for a change that suppresses the symptom while the cause remains.
 
-   Display:
-   - Schema being used
-   - Progress: "N/M tasks complete"
-   - Remaining tasks overview
-   - Dynamic instruction from CLI
+   When the root-cause fix reaches beyond the authorized scope, stop and report the cause with its evidence, where the fix belongs, and the route: `/spectra-ingest` into the identified change or `/spectra-propose` for a new change. List a symptom-only change separately as a mitigation and apply it only when the user chooses it. Record a chosen mitigation and where the root-cause fix is tracked (a change or an upstream issue) in the identified change's design.md decisions, or its proposal Non-Goals without design.md; in standalone debugging, label it a mitigation in the final report.
 
-7. **Implement tasks (loop until done or blocked)**
+6. **Final check**
 
-   **Reminder: Track progress by editing checkboxes in the tasks file only. Do not use any built-in task tracker.**
+   - **Check progress**: run `spectra instructions apply --change "<name>" --json --summary`.
+     - If state is `all_done`, keep the result and do not request instructions again.
+     - Run `spectra instructions apply --change "<name>" --json --compact` only when state is not `all_done` and authorized dependency-ready work remains. Continue that work.
+     - If only owner verification and work waiting on it remain, proceed to the coverage check below. Report their task numbers and pending evidence in the status report, then finish this session without repeating compact requests or requiring immediate owner acceptance.
+   - **Check that every spec scenario has a test**
+     - When `tdd` is not `true` or there are no delta specs, skip this check entirely and proceed to the completion report unchanged.
+     - With `tdd: true` and delta specs, run the audit even when handing off owner work.
+       - Run `spectra coverage "<name>" --json` once.
+       - Fetch `spectra instructions --skill verify-spec-coverage --agent claude` once. Reuse the coverage JSON as input to the helper's Scenario Coverage and Example Traceability checks. Run only those two checks.
+       - Classify each `#### Scenario`/`##### Example` of an ADDED or MODIFIED requirement in the delta specs as covered by a test, excluded by the test scope criterion, or an uncovered gap. Assign exactly one of three results and skip scenarios and examples in REMOVED blocks.
+         - A `missing` entry is an uncovered gap.
+         - For an `excluded` entry, report its ground for exclusion and leave it out of the gaps and test recommendations. Use the test scope criterion from `spectra instructions --skill tdd --agent claude` already loaded in step 4.
+         - An `annotated` entry is covered by a test once confirmed under both checks. Otherwise report it as an uncovered gap.
+       - Report each gap as a warning with a recommendation. This check does not block completion. If every scenario and example is covered by a test or excluded by the test scope criterion, report "every scenario has a test or a recorded exclusion".
+       - A present but unexecuted test establishes coverage only. Report its execution as unverified. Proceed to the status report with the audit findings and point to `/spectra-verify <name>` for full verification.
 
-   For each pending task:
-   - Show which task is being worked on
-   - Make the code changes required
-   - Keep changes minimal and focused
-   - Mark task complete in the tasks file: `- [ ]` → `- [x]`
-   - Continue to next task
+7. **Report status**
 
-   **Parallel task dispatch**: When consecutive `[P]`-marked tasks are found and `parallel_tasks: true` is configured (see Step 5), dispatch them as parallel agents in a single message. If any `[P]` task fails, pause and report.
+   Show this session's completed tasks and N/M from the CLI; separate executed checks from pending owner checks from `tasks.md`, including completed legacy tasks. `all_done` records checkbox completion; owner acceptance and unexecuted checks retain their reported status. If all done: recommend `/spectra-verify <name>` and `/spectra-review <name>` before `/spectra-archive`.
 
-   **Pause if:**
-   - Task is unclear → ask for clarification
-   - Implementation reveals a design issue → suggest updating artifacts
-   - Error or blocker encountered → report and wait for guidance
-   - User interrupts
+   Completion line, only when every checkbox is complete: "All tasks complete! Run `/spectra-verify <change-name>` and `/spectra-review <change-name>` before archiving with `/spectra-archive`."
 
-8. **Final check**
-
-   After completing all tasks, re-run:
-
-   ```bash
-   spectra instructions apply --change "<name>" --json
-   ```
-
-   Confirm `state: "all_done"`. If not, review remaining tasks and complete them.
-
-9. **On completion or pause, show status**
-
-   Display:
-   - Tasks completed this session
-   - Overall progress: "N/M tasks complete"
-   - If all done: suggest archive
-   - If paused: explain why and wait for guidance
-
-**Output During Implementation**
-
-```
-## Implementing: <change-name> (schema: <schema-name>)
-
-Working on task 3/7: <task description>
-[...implementation happening...]
-✓ Task complete
-
-Working on task 4/7: <task description>
-[...implementation happening...]
-✓ Task complete
-```
-
-**Output On Completion**
-
-```
-## Implementation Complete
-
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 7/7 tasks complete ✓
-
-### Completed This Session
-- [x] Task 1
-- [x] Task 2
-...
-
-All tasks complete! You can archive this change with `/spectra:archive`.
-```
-
-**Output On Pause (Issue Encountered)**
-
-```
-## Implementation Paused
-
-**Change:** <change-name>
-**Schema:** <schema-name>
-**Progress:** 4/7 tasks complete
-
-### Issue Encountered
-<description of the issue>
-
-**Options:**
-1. <option 1>
-2. <option 2>
-3. Other approach
-
-What would you like to do?
-```
-
-**Guardrails**
-
-- Keep going through tasks until done or blocked
-- Always read context files before starting (from the apply instructions output)
-- If task is ambiguous, pause and ask before implementing
-- If implementation reveals issues, pause and suggest artifact updates
-- Keep code changes minimal and scoped to each task
-- Update task checkbox immediately after completing each task
-- Pause on errors, blockers, or unclear requirements - don't guess
-- Use contextFiles from CLI output, don't assume specific file names
-- **No external task tracking** — do not use any built-in task management, todo list, or progress tracking tool; the tasks file is the only system
-- If **AskUserQuestion tool** is not available, ask the same questions as plain text and wait for the user's response
-
-**Fluid Workflow Integration**
-
-This skill supports the "actions on a change" model:
-
-- **Can be invoked anytime**: Before all artifacts are done (if tasks exist), after partial implementation, interleaved with other actions
-- **Allows artifact updates**: If implementation reveals design issues, suggest updating artifacts - not phase-locked, work fluidly
+**Guardrails**: use CLI paths/totals, keep edits scoped, update implementation checkboxes immediately after their completion checks, and continue authorized dependency-ready work until done, blocked or handed off to the owner.

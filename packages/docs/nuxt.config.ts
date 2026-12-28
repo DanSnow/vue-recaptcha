@@ -1,21 +1,12 @@
 import { defineNuxtConfig } from "nuxt/config";
 
 export default defineNuxtConfig({
-  extends: "@nuxt-themes/docus",
+  extends: "docus",
   app: {
     baseURL: "/vue-recaptcha/",
   },
-  modules: ["@unocss/nuxt", "@vueuse/nuxt", ["vue-recaptcha/nuxt", { _globalComponent: true }]],
-  unocss: {
-    // presets
-    uno: true, // enabled `@unocss/preset-uno`
-    icons: true, // enabled `@unocss/preset-icons`
-    attributify: true, // enabled `@unocss/preset-attributify`,
-
-    // core options
-    shortcuts: [],
-    rules: [],
-  },
+  modules: ["@vueuse/nuxt", ["vue-recaptcha/nuxt", { _globalComponent: true }]],
+  robots: { robotsTxt: false },
   runtimeConfig: {
     public: {
       recaptcha: {

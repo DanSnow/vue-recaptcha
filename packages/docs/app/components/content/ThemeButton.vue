@@ -15,7 +15,7 @@ function toggleTheme() {
 </script>
 
 <template>
-  <button rounded px-2 py-1 bg-gray-200 text-black @click="toggleTheme">
+  <button class="rounded px-2 py-1 bg-gray-200 text-black" @click="toggleTheme">
     <Icon :name="theme === 'light' ? 'heroicons:sun' : 'heroicons:moon'" size="1.2rem" /> Toggle
     theme: {{ theme }}
   </button>
