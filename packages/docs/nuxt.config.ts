@@ -2,6 +2,9 @@ import { defineNuxtConfig } from "nuxt/config";
 
 export default defineNuxtConfig({
   extends: "docus",
+  site: {
+    url: "https://dansnow.github.io",
+  },
   app: {
     baseURL: "/vue-recaptcha/",
   },

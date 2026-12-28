@@ -7,10 +7,10 @@
     "publish": "moon run '~:generate' && touch .output/public/.nojekyll && gh-pages -d dist -t"
   },
   "dependencies": {
-    "@nuxt/ui": "^4.7.1",
+    "@nuxt/ui": "^4.13.3",
     "@vueuse/nuxt": "14.3.0",
-    "docus": "^5.10.0",
-    "mermaid": "11.14.0",
+    "docus": "^5.15.1",
+    "mermaid": "13.0.0",
     "ofetch": "^1.5.1",
     "vee-validate": "^4.15.1",
     "vue-recaptcha": "workspace:^",
@@ -18,8 +18,8 @@
   },
   "devDependencies": {
     "gh-pages": "6.3.0",
-    "nuxt": "4.4.4",
-    "vitest": "4.1.12",
+    "nuxt": "4.7.1",
+    "vitest": "5.1.2",
     "zx": "8.8.5"
   }
 }
