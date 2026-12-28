@@ -1,5 +1,5 @@
 <template>
-  <button px-2 py-1 rounded bg-teal-600 text-white>
+  <button class="px-2 py-1 rounded bg-teal-600 text-white">
     <slot />
   </button>
 </template>

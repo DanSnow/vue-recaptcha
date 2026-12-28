@@ -24,11 +24,11 @@ const onSubmit = handleSubmit(async (values) => {
     <div>
       <input
         v-model="nameValue"
-        class="border border-blue p-1"
+        class="border border-blue-400 p-1"
         type="text"
         placeholder="Your name"
       />
-      <div v-if="nameError" class="text-red">
+      <div v-if="nameError" class="text-red-400">
         {{ nameError }}
       </div>
     </div>
