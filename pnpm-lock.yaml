@@ -286,7 +286,7 @@ importers:
         version: 4.4.4(magicast@0.5.2)
       '@nuxt/schema':
         specifier: ^4.4.4
-        version: 4.4.4
+        version: 4.6.4
       '@vueuse/shared':
         specifier: ^14.3.0
         version: 14.3.0(vue@3.5.48(typescript@6.0.3))
@@ -1760,10 +1760,6 @@ packages:
         optional: true
       '@rollup/plugin-babel':
         optional: true
-
-  '@nuxt/schema@4.4.4':
-    resolution: {integrity: sha512-X70+lDZ4Wtp38l18/zFlKOZO5fd0uWQ60nrr1gxTNua8sqOxqVeZpLWTBmor7lFfJsXPPclsaFjcstyXYqXgpg==}
-    engines: {node: ^14.18.0 || >=16.10.0}
 
   '@nuxt/schema@4.6.4':
     resolution: {integrity: sha512-IZZpHY3bJ4RGDjNnlNGfN6VDIt4tAkSUc/Hg6KMZrqe6wjvWZn7hAQ9SiFnro7Rqqb37R23bBamytVXZrOtHAQ==}
@@ -11008,14 +11004,6 @@ snapshots:
       - webpack
       - xml2js
 
-  '@nuxt/schema@4.4.4':
-    dependencies:
-      '@vue/shared': 3.5.33
-      defu: 6.1.7
-      pathe: 2.0.3
-      pkg-types: 2.3.1
-      std-env: 4.1.0
-
   '@nuxt/schema@4.6.4':
     dependencies:
       '@vue/shared': 3.5.48
@@ -11050,7 +11038,7 @@ snapshots:
       '@nuxt/fonts': 0.14.0(db0@0.3.4(better-sqlite3@12.6.2))(magicast@0.5.5)(vite@8.4.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.8.3))
       '@nuxt/icon': 2.2.1(magicast@0.5.5)(vite@8.4.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.8.3))(vue@3.5.48(typescript@6.0.3))
       '@nuxt/kit': 4.4.4(magicast@0.5.5)
-      '@nuxt/schema': 4.4.4
+      '@nuxt/schema': 4.6.4
       '@nuxtjs/color-mode': 3.5.2(magicast@0.5.5)
       '@standard-schema/spec': 1.1.0
       '@tailwindcss/postcss': 4.2.4
@@ -14850,7 +14838,7 @@ snapshots:
   eslint-scope@9.1.2:
     dependencies:
       '@types/esrecurse': 4.3.1
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
       esrecurse: 4.3.0
       estraverse: 5.3.0
 
@@ -14869,7 +14857,7 @@ snapshots:
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
       ajv: 6.15.0
       cross-spawn: 7.0.6
       debug: 4.4.3(supports-color@10.2.2)
@@ -14907,7 +14895,7 @@ snapshots:
       '@humanfs/node': 0.16.8
       '@humanwhocodes/module-importer': 1.0.1
       '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.8
+      '@types/estree': 1.0.11
       ajv: 6.15.0
       cross-spawn: 7.0.6
       debug: 4.4.3(supports-color@10.2.2)
@@ -15177,7 +15165,7 @@ snapshots:
       pathe: 2.0.3
       ufo: 1.6.4
       unifont: 0.7.4
-      unstorage: 1.17.5(db0@0.3.4(better-sqlite3@12.6.2))
+      unstorage: 1.17.6(db0@0.3.4(better-sqlite3@12.6.2))
     optionalDependencies:
       vite: 8.4.6(@types/node@25.6.0)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.8.3)
     transitivePeerDependencies:
@@ -16942,7 +16930,7 @@ snapshots:
 
   node-abi@3.89.0:
     dependencies:
-      semver: 7.7.4
+      semver: 7.8.6
 
   node-addon-api@7.1.1:
     optional: true
