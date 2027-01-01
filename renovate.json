@@ -1,5 +1,5 @@
 {
-  "extends": ["config:js-lib"],
+  "extends": ["config:js-lib", "security:minimumReleaseAgeNpm"],
   "packageRules": [
     {
       "matchUpdateTypes": ["patch", "minor", "pin"],
