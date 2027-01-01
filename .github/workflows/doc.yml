@@ -5,6 +5,11 @@ on:
     branches:
       - main
 
+env:
+  # moon's plugins moved from ghcr.io/moonrepo to ghcr.io/titon, but moon 2.6.10 still looks in the old place.
+  # Remove once moon defaults to the new one: https://moonrepo.dev/blog/titon-github-rename
+  MOON_BUILTIN_REGISTRY_NAMESPACE: titon
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -20,7 +25,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - uses: actions4git/setup-git@v1
-      - uses: moonrepo/setup-toolchain@v0
+      - uses: titon/setup-toolchain@v0
       - run: |
           git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY
       - name: Build and publish document
