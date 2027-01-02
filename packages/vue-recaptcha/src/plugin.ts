@@ -31,7 +31,10 @@ export function createPlugin(plugins: RecaptchaPlugin[] = []): Plugin<[Recaptcha
         isReady.value = true;
       }
 
-      waitLoaded().catch((error) => warn("fail to load reCAPTCHA script", error));
+      // The script never loads on the server, so waiting there would keep every request in memory
+      if (typeof window !== "undefined") {
+        waitLoaded().catch((error) => warn("fail to load reCAPTCHA script", error));
+      }
       checkRecaptchaLoad();
 
       const opt = normalizeOptions(options);
