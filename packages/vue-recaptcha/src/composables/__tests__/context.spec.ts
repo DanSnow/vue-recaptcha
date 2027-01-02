@@ -20,5 +20,15 @@ it("normalizeOptions", () => {
     },
   });
 
+  expect(normalizeOptions({ v2SiteKey: "foo", loaderOptions: { useRecaptchaNet: true } })).toEqual({
+    v2SiteKey: "foo",
+    loaderOptions: {
+      useRecaptchaNet: true,
+      params: {
+        render: "explicit",
+      },
+    },
+  });
+
   expect(() => normalizeOptions({})).toThrow();
 });

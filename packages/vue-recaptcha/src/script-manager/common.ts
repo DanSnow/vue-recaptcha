@@ -92,16 +92,22 @@ export function defineScriptLoader(fn: ScriptLoaderFactory): NormalizedScriptLoa
   };
 }
 
+export function getRecaptchaApiURL(
+  script: "api.js" | "enterprise.js",
+  options: Pick<ScriptLoaderOptionsInput, "recaptchaApiURL" | "useRecaptchaNet"> = {},
+): string {
+  return (
+    options.recaptchaApiURL ??
+    `https://www.${options.useRecaptchaNet ? "recaptcha.net" : "google.com"}/recaptcha/${script}`
+  );
+}
+
 export function normalizeScriptLoaderOptions(
   options: ScriptLoaderOptionsInput,
 ): ScriptLoaderOptions {
   return {
     ...options,
-    recaptchaApiURL:
-      options.recaptchaApiURL ??
-      (options.useRecaptchaNet
-        ? "https://www.recaptcha.net/recaptcha/api.js"
-        : "https://www.google.com/recaptcha/api.js"),
+    recaptchaApiURL: getRecaptchaApiURL("api.js", options),
   };
 }
 
@@ -139,11 +145,13 @@ export function toStringPair(params: RecaptchaParams): string[][] {
   );
 }
 
-export function checkRecaptchaLoad() {
+export function checkRecaptchaLoad(
+  getRecaptcha: () => GRecaptcha | undefined = () => window.grecaptcha,
+) {
   if (typeof window === "undefined") return false;
 
-  const isLoaded =
-    Object.hasOwn(window, "grecaptcha") && Object.hasOwn(window.grecaptcha, "execute");
+  const recaptcha = getRecaptcha();
+  const isLoaded = !!recaptcha && Object.hasOwn(recaptcha, "execute");
   if (isLoaded) recaptchaLoaded.resolve();
 
   return isLoaded;

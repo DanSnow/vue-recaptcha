@@ -7,7 +7,8 @@ import { invariant, warn } from "../utils";
 export interface RecaptchaOptionsInput {
   v2SiteKey?: string | undefined;
   v3SiteKey?: string | undefined;
-  loaderOptions?: ScriptLoaderOptionsInput & { params?: RecaptchaParams };
+  // `render` is set from the site keys, see `normalizeOptions`
+  loaderOptions?: Omit<ScriptLoaderOptionsInput, "params"> & { params?: Partial<RecaptchaParams> };
 }
 
 export interface RecaptchaOptions {
