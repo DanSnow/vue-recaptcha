@@ -13,6 +13,7 @@ export default defineConfig({
     exclude: ["playwright/**", "docs/**", "**/node_modules/**", "dist/**"],
     environment: "happy-dom",
     typecheck: {
+      enabled: true,
       checker: "vue-tsc",
       ignoreSourceErrors: true,
     },
