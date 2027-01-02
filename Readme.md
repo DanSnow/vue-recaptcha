@@ -8,8 +8,6 @@
 
 ## Description
 
-**Notice:** This is the branch for vue-recaptcha v3 which is in development
-
 Google ReCAPTCHA component for vue.
 If you like this package, please leave a star on github.
 
